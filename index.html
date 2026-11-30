@@ -25,6 +25,7 @@
   --accent-fill: #f2a93b;
   --on-accent: #3a2400;
   --warn: #c5441c;
+  --ok: #1f8a5b;
   --glow-1: #f4dcae; --glow-2: #dfe5f1;
   --shadow: 0 0 0 1px #e4ddd0, 0 10px 30px -16px rgba(60, 44, 14, .18);
   --shadow-up: 0 0 0 1px #cfc6b5, 0 26px 50px -20px rgba(60, 44, 14, .3);
@@ -48,6 +49,7 @@
     --accent-fill: #f5a524;
     --on-accent: #111111;
     --warn: #ff6b3d;
+    --ok: #3ecf8e;
     --glow-1: #13254d; --glow-2: #3a2812;
     --shadow: 0 0 0 1px #1f2b42, 0 14px 36px -18px rgba(0, 0, 0, .8);
     --shadow-up: 0 0 0 1px #2c3a57, 0 28px 56px -20px rgba(0, 0, 0, .9);
@@ -67,6 +69,7 @@
   --accent-fill: #f5a524;
   --on-accent: #111111;
   --warn: #ff6b3d;
+  --ok: #3ecf8e;
   --glow-1: #13254d; --glow-2: #3a2812;
   --shadow: 0 0 0 1px #1f2b42, 0 14px 36px -18px rgba(0, 0, 0, .8);
   --shadow-up: 0 0 0 1px #2c3a57, 0 28px 56px -20px rgba(0, 0, 0, .9);
@@ -279,6 +282,36 @@ tr[data-jump]:hover .c-go svg { opacity: 1; transform: none; }
 .note { display: flex; gap: 8px; margin-top: 12px; font-size: 13.5px; color: var(--warn); line-height: 1.45; }
 .note svg { flex: none; width: 15px; height: 15px; margin-top: 2px; }
 
+/* 备忘：价格和日期标签、一天的时间段 */
+.tag {
+  margin-left: auto; flex: none; font-family: var(--mono); font-size: 12.5px; font-weight: 500;
+  padding: 2px 8px; border-radius: 6px; color: var(--text); background: var(--fill-2);
+}
+.tag.due { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.tag + .tag { margin-left: 0; }
+.card.past.in { opacity: .5; }
+.day { margin-top: 14px; }
+.day-now { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+.day-now em { font-style: normal; }
+.day-now b { width: 9px; height: 9px; border-radius: 50%; background: var(--text-3); transition: background .4s; }
+.day.is-on .day-now b { background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 20%, transparent); }
+.day-now span { margin-left: auto; font-family: var(--mono); font-size: 12.5px; font-weight: 500; color: var(--text-2); }
+.day-bar { position: relative; height: 14px; margin-top: 10px; border-radius: 7px; background: var(--fill-2); }
+.day-bar i {
+  position: absolute; top: 0; bottom: 0; border-radius: 7px; background: var(--ok);
+  transform: scaleX(0); transform-origin: left; transition: transform .9s .25s var(--ease);
+}
+.card.in .day-bar i { transform: none; }
+.day-bar u {
+  position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; border-radius: 2px;
+  background: var(--text); box-shadow: 0 0 0 2px var(--solid);
+  transition: left .8s var(--ease);
+}
+.day-ticks { display: flex; justify-content: space-between; margin-top: 6px; font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+.specs dt.dot::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--text-3); }
+.specs dt.dot.on::before { background: var(--ok); }
+.specs .chips.mono span { font-family: var(--mono); font-size: 12.5px; }
+
 .todo { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px; }
 .todo span {
   font-size: 14px; font-weight: 550; color: var(--text-2);
@@ -412,6 +445,10 @@ footer { padding: 0 0 calc(34px + env(safe-area-inset-bottom)); text-align: cent
     hob: '<rect x="3" y="5" width="18" height="14" rx="2.500"/><circle cx="8.500" cy="12" r="2.500"/><circle cx="15.500" cy="12" r="2.500"/>',
     hood: '<path d="M9 3h6v6l4 6v3H5v-3l4-6ZM5 15h14"/>',
     cable: '<path d="M7 3h4v4H7zM13 17h4v4h-4zM9 7v3a3 3 0 0 0 3 3h0a3 3 0 0 1 3 3v1"/>',
+    note: '<path d="M6.5 3.5h8L19 8v10.5a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M14 3.5V8h5M8.5 12.5h7M8.5 16h4.5"/>',
+    bolt: '<path d="M13 2.5 4.5 13.5H11l-1 8 8.500-11H12Z"/>',
+    dumbbell: '<path d="M7 7.500v9M3.500 10v4M17 7.500v9M20.500 10v4M7 12h10"/>',
+    calendar: '<rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/>',
     box: '<path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16Z"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8"/>',
   };
   const WARN = svg('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.2v.01"/>');
@@ -421,9 +458,57 @@ footer { padding: 0 0 calc(34px + env(safe-area-inset-bottom)); text-align: cent
   const buyText = (b) => (b ? [b.date, b.delivered && b.delivered + " 送货", b.channel, b.price].filter(Boolean).join(" · ") : "");
   const allItems = (p) => p.groups.flatMap((g) => g.items);
 
+  // 巴黎时间的今天和现在（分钟）
+  const parisNow = () => {
+    const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hourCycle: "h23",
+      year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date());
+    const g = (t) => parts.find((x) => x.type === t).value;
+    return { date: `${g("year")}-${g("month")}-${g("day")}`, min: +g("hour") * 60 + +g("minute") };
+  };
+  const toMin = (s) => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+  const hhmm = (m) => String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  const daysLeft = (date) => Math.round((Date.parse(date.slice(0, 10)) - Date.parse(parisNow().date)) / 864e5);
+  const dueText = (n) => (n > 0 ? `还有 ${n} 天` : n === 0 ? "今天" : "已过");
+
+  // 一天里的时间段
+  const day = (s) => {
+    const on = s.ranges.map(([a, b]) => [toMin(a), toMin(b)]).sort((x, y) => x[0] - y[0]);
+    const off = on.map(([, b], i) => [b, on[(i + 1) % on.length][0]]);
+    const segs = on.flatMap(([a, b]) => (a < b ? [[a, b]] : [[a, 1440], [0, b]]));
+    const chips = (list) => list.map(([a, b]) => `<span>${hhmm(a)} – ${hhmm(b)}</span>`).join("");
+    return `<div class="day" data-on="${esc(s.on)}" data-off="${esc(s.off)}" data-ranges="${esc(JSON.stringify(on))}">
+      <div class="day-now"><b></b><em></em><span></span></div>
+      <div class="day-bar">${segs.map(([a, b]) => `<i style="left:${a / 14.4}%;width:${(b - a) / 14.4}%"></i>`).join("")}<u></u></div>
+      <div class="day-ticks"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+    </div>
+    <dl class="specs">
+      <div><dt class="dot on">${esc(s.on)}</dt><dd class="chips mono">${chips(on)}</dd></div>
+      <div><dt class="dot">${esc(s.off)}</dt><dd class="chips mono">${chips(off)}</dd></div>
+    </dl>`;
+  };
+  const tick = () => {
+    const now = parisNow().min;
+    $$(".day").forEach((el) => {
+      const on = JSON.parse(el.dataset.ranges);
+      const inside = on.some(([a, b]) => (a < b ? now >= a && now < b : now >= a || now < b));
+      const next = Math.min(...on.flat().map((x) => (x - now + 1440) % 1440 || 1440));
+      el.classList.toggle("is-on", inside);
+      $("em", el).textContent = inside ? el.dataset.on : el.dataset.off;
+      $("span", el).textContent = "至 " + hhmm(now + next);
+      $("u", el).style.left = now / 14.4 + "%";
+    });
+  };
+  // 备忘的顺序：没到的日期在前，过了的在后
+  const byDate = (items) => {
+    const rank = (it) => { if (!it.date) return [1, 0]; const n = daysLeft(it.date); return n >= 0 ? [0, n] : [2, -n]; };
+    return items.map((it, i) => [rank(it), i, it]).sort((a, b) => a[0][0] - b[0][0] || a[0][1] - b[0][1] || a[1] - b[1]).map((x) => x[2]);
+  };
+
   // 一个物品的卡片
   const card = (it, id) => {
     const specs = [...(it.specs || [])];
+    const left = it.date ? daysLeft(it.date) : null;
+    if (it.date) specs.unshift(["时间", it.date]);
     if (it.buy) {
       if (it.buy.date) specs.push(["购买日期", it.buy.date]);
       if (it.buy.delivered) specs.push(["送货日期", it.buy.delivered]);
@@ -437,9 +522,13 @@ footer { padding: 0 0 calc(34px + env(safe-area-inset-bottom)); text-align: cent
       if (parts.length >= 3) return `<div><dt>${esc(k)}</dt><dd class="chips">${parts.map((x) => `<span>${esc(x)}</span>`).join("")}</dd></div>`;
       return `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`;
     };
-    const text = [it.name, it.model, it.summary, ...specs.flat(), ...more.flat(), it.note].filter(Boolean).join(" ").toLowerCase();
-    return `<article class="card reveal" id="${id}" data-text="${esc(text)}">
-      <div class="card-top"><div class="ico">${svg(ICONS[it.icon] || ICONS.box)}</div><div class="kind">${esc(it.name)}</div></div>
+    const text = [it.name, it.title, it.model, it.summary, it.price, ...(it.slots ? [it.slots.on, it.slots.off, ...it.slots.ranges.flat()] : []),
+      ...specs.flat(), ...more.flat(), it.note].filter(Boolean).join(" ").toLowerCase();
+    return `<article class="card reveal${left !== null && left < 0 ? " past" : ""}" id="${id}" data-text="${esc(text)}">
+      <div class="card-top"><div class="ico">${svg(ICONS[it.icon] || ICONS.box)}</div><div class="kind">${esc(it.name)}</div>
+        ${it.price ? `<span class="tag">${esc(it.price)}</span>` : ""}${left !== null ? `<span class="tag due">${dueText(left)}</span>` : ""}</div>
+      ${it.title ? `<div class="model">${esc(it.title)}</div>` : ""}
+      ${it.slots ? day(it.slots) : ""}
       ${it.model ? `<button class="model copy" data-copy="${esc(it.model)}" title="点击复制">${esc(it.model)}</button>` : ""}
       ${specs.length ? `<dl class="specs">${specs.map(row).join("")}</dl>` : ""}
       ${more.length ? `<details class="more"><summary>${CHEV}<span class="closed">全部参数</span><span class="opened">收起</span><i>${more.length} 项</i></summary>
@@ -456,6 +545,9 @@ footer { padding: 0 0 calc(34px + env(safe-area-inset-bottom)); text-align: cent
     if (!items.length) {
       return `<section class="page" data-page="${p.id}"><div class="empty">${svg(ICONS.box)}<b>${esc(p.title)}还没有记录</b></div></section>`;
     }
+    const notes = p.kind === "notes";
+    const unit = notes ? "条" : "件";
+    if (notes) p.groups.forEach((g) => (g.items = byDate(g.items)));
     const multi = p.groups.length > 1;
     const cid = (g, i) => `i-${p.id}-${g.id}-${i}`;
     const rows = p.groups.map((g) =>
@@ -466,14 +558,14 @@ footer { padding: 0 0 calc(34px + env(safe-area-inset-bottom)); text-align: cent
         <td class="c-spec">${esc(it.summary || "")}</td>
         <td class="c-go">${CHEV}</td>
       </tr>`).join("")).join("");
-    return `<section class="page" data-page="${p.id}">
-      <div class="head" id="sum-${p.id}"><h2>汇总</h2><span class="count">${items.length} 件</span>
+    return `<section class="page" data-page="${p.id}" data-unit="${unit}">
+      ${notes ? "" : `<div class="head" id="sum-${p.id}"><h2>汇总</h2><span class="count">${items.length} 件</span>
         <button class="text-btn" data-copy-all="${p.id}">${COPY}复制全部</button></div>
       <div class="panel table-box reveal"><table>
         <thead><tr><th>名称</th><th>型号</th><th>规格</th><th></th></tr></thead>
-        <tbody>${rows}</tbody></table></div>
+        <tbody>${rows}</tbody></table></div>`}
 
-      <div class="tools">
+      <div class="tools"${notes ? ' style="margin-top:0"' : ""}>
         <label class="search">${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>')}
           <input type="search" placeholder="搜索" autocomplete="off" aria-label="搜索"></label>
       </div>
@@ -491,6 +583,7 @@ footer { padding: 0 0 calc(34px + env(safe-area-inset-bottom)); text-align: cent
   tabs.innerHTML = D.pages.map((p) => `<button role="tab" data-page="${p.id}" aria-selected="false">${svg(ICONS[p.icon] || ICONS.box)}${esc(p.title)}</button>`).join("");
   $("#pages").innerHTML = D.pages.map(page).join("");
   $("#foot").textContent = "更新于 " + D.updated;
+  tick(); setInterval(tick, 20000);
 
   // 进场动画
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -513,7 +606,7 @@ footer { padding: 0 0 calc(34px + env(safe-area-inset-bottom)); text-align: cent
     $$(".page").forEach((s) => s.classList.toggle("on", s.dataset.page === p.id));
     document.title = p.title + " · 家里的东西";
     $("#toc").innerHTML = allItems(p).length
-      ? `<div class="toc-title">${esc(p.title)}</div><button data-to="sum-${p.id}">汇总</button>` +
+      ? `<div class="toc-title">${esc(p.title)}</div>${p.kind === "notes" ? "" : `<button data-to="sum-${p.id}">汇总</button>`}` +
         p.groups.map((g) => `<button data-to="g-${p.id}-${g.id}">${esc(g.title)}<span>${g.items.length}</span></button>`).join("")
       : "";
     $$(`.page.on .reveal:not(.in)`).forEach((el) => io.observe(el));
@@ -541,7 +634,7 @@ footer { padding: 0 0 calc(34px + env(safe-area-inset-bottom)); text-align: cent
           if (ok) n++;
         });
         g.hidden = n === 0;
-        $(".count", g).textContent = n + " 件";
+        $(".count", g).textContent = n + " " + sec.dataset.unit;
         total += n;
       });
       $(".none", sec).classList.toggle("show", total === 0);

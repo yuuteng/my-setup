@@ -11,9 +11,15 @@
 //   links    详细规格的网页 [{ label: "官网规格", url: "https://..." }]
 //   note     需要提醒的事
 //   icon     图标名，见 index.html 里的 ICONS
+//
+// 「备忘」页（kind: "notes"）没有汇总表，物品还可以写：
+//   title    标题
+//   price    费用，如 "€29.99 / 月"
+//   date     日期，如 "2026-12-15 14:30"，没到的排前面，过了的变灰
+//   slots    一天里的时间段 { on: "闲时", off: "峰时", ranges: [["00:58", "05:58"], ...] }，ranges 写 on 的时段
 
 window.SETUP = {
-  updated: "2026-11-26",
+  updated: "2026-11-30",
 
   pages: [
     {
@@ -1005,6 +1011,32 @@ window.SETUP = {
         },
       ],
       todo: [],
+    },
+    {
+      id: "notes",
+      title: "备忘",
+      icon: "note",
+      kind: "notes",
+      groups: [
+        {
+          id: "energy",
+          title: "水电",
+          items: [
+            {
+              icon: "bolt",
+              name: "电",
+              title: "峰谷时段",
+              slots: { on: "闲时", off: "峰时", ranges: [["00:58", "05:58"], ["13:58", "16:58"]] },
+              specs: [
+                ["套餐", "Heures Pleines / Heures Creuses"],
+                ["功率", "6 kVA"],
+                ["夏季和冬季", "时段相同"],
+                ["划定方", "Enedis"],
+              ],
+            },
+          ],
+        },
+      ],
     },
   ],
 };
