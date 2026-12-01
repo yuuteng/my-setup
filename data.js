@@ -19,7 +19,7 @@
 //   slots    一天里的时间段 { on: "闲时", off: "峰时", ranges: [["00:58", "05:58"], ...] }，ranges 写 on 的时段
 
 window.SETUP = {
-  updated: "2026-11-30",
+  updated: "2026-12-01",
 
   pages: [
     {
@@ -850,6 +850,32 @@ window.SETUP = {
                 ["功能", "激光显尘、灰尘颗粒计数、液晶屏"],
               ],
               buy: { delivered: "2024-07-09", price: "€799" },
+            },
+          ],
+        },
+        {
+          id: "digital",
+          title: "数码",
+          items: [
+            {
+              icon: "ereader",
+              name: "电子书阅读器",
+              model: "Kindle Paperwhite 12th Gen (2024)",
+              summary: "7 英寸 300 ppi，16 GB，黑色",
+              specs: [
+                ["屏幕", "7 英寸墨水屏，300 ppi"],
+                ["存储", "16 GB"],
+                ["颜色", "黑色"],
+                ["充电", "USB-C"],
+                ["防水", "IPX8"],
+              ],
+              more: [
+                ["续航", "最长 12 周（官方）"],
+                ["尺寸", "176.7 × 127.6 × 7.8 mm"],
+                ["重量", "211 g"],
+                ["阅读灯", "可调色温"],
+                ["和 Signature 版的区别", "Signature 版是 32 GB，多无线充电、自动亮度"],
+              ],
             },
           ],
         },
