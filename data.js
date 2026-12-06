@@ -19,7 +19,7 @@
 //   slots    一天里的时间段 { on: "闲时", off: "峰时", ranges: [["00:58", "05:58"], ...] }，ranges 写 on 的时段
 
 window.SETUP = {
-  updated: "2026-12-01",
+  updated: "2026-12-06",
 
   pages: [
     {
@@ -86,6 +86,7 @@ window.SETUP = {
               model: "MSI PRO Z690-A DDR4",
               links: [
                 { label: "MSI 官网规格", url: "https://www.msi.com/Motherboard/PRO-Z690-A-DDR4/Specification" },
+                { label: "说明书（PDF）", url: "manuals/msi-pro-z690-a-ddr4.pdf" },
               ],
               summary: "Z690，ATX，DDR4",
               specs: [
@@ -98,7 +99,7 @@ window.SETUP = {
                 ["CPU 接口", "LGA 1700"],
                 ["有线网卡", "Intel I225-V 2.5 GbE"],
                 ["内部编号", "MS-7D25"],
-                ["BIOS", "1.00（2021-09）"],
+                ["BIOS", "1.O0（2026-08，2026-12-06 更新）"],
               ],
             },
             {
