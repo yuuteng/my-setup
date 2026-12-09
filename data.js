@@ -10,6 +10,7 @@
 //   buy      购买信息 { date: "2025-08-04", delivered: "2024-07-04", channel: "Amazon", price: "€1,299" }
 //   links    详细规格的网页 [{ label: "官网规格", url: "https://..." }]
 //   note     需要提醒的事
+//   old      换下来的旧配置。写 true，或写一句说明（如 "2026-12-09 换下"）。卡片会标「旧配置」并变淡
 //   icon     图标名，见 index.html 里的 ICONS
 //
 // 「备忘」页（kind: "notes"）没有汇总表，物品还可以写：
@@ -121,11 +122,26 @@ window.SETUP = {
                 ["灯效", "RGB 灯条"],
                 ["保修", "有限终身保修"],
                 ["测试", "2026-12-09：y-cruncher 压力测试 15 分钟，0 错误"],
-                ["上一套", "Crucial Ballistix BL8G36C16U4W ×2，16 GB（8 GB × 2）"],
-                ["上一套规格", "DDR4-3600，16-18-18-38，1.35 V，白色带散热片"],
-                ["上一套去向", "2026-12-09 换下。和新条四条混插无法开机"],
               ],
               buy: { date: "2026-12-06", channel: "Amazon", price: "€297.95" },
+            },
+            {
+              icon: "ram",
+              name: "内存",
+              old: "2026-12-09 换下",
+              model: "Crucial Ballistix BL8G36C16U4W ×2",
+              links: [{ label: "规格（Pangoly，2 条套装）", url: "https://pangoly.com/en/product/crucial-bl2k8g36c16u4w" }],
+              summary: "16 GB（8 GB ×2），DDR4-3600 CL16",
+              specs: [
+                ["容量", "16 GB（8 GB × 2，双通道）"],
+                ["规格", "DDR4-3600，XMP 2.0"],
+                ["时序", "16-18-18-38"],
+              ],
+              more: [
+                ["电压", "1.35 V（XMP）"],
+                ["颜色", "白色，带散热片"],
+                ["混插", "和新的 G.Skill 四条混插无法开机"],
+              ],
             },
             {
               icon: "cooler",
