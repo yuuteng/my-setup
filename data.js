@@ -19,7 +19,7 @@
 //   slots    一天里的时间段 { on: "闲时", off: "峰时", ranges: [["00:58", "05:58"], ...] }，ranges 写 on 的时段
 
 window.SETUP = {
-  updated: "2026-12-07",
+  updated: "2026-12-09",
 
   pages: [
     {
@@ -105,18 +105,27 @@ window.SETUP = {
             {
               icon: "ram",
               name: "内存",
-              model: "Crucial Ballistix BL8G36C16U4W ×2",
-              links: [{ label: "规格（Pangoly，2 条套装）", url: "https://pangoly.com/en/product/crucial-bl2k8g36c16u4w" }],
-              summary: "16 GB（8 GB ×2），DDR4-3600 CL16",
+              model: "G.Skill Trident Z Neo F4-3600C16D-32GTZNC",
+              links: [
+                { label: "G.Skill 官网规格", url: "https://www.gskill.com/specification/165/326/1562840211/F4-3600C16D-32GTZNC-Specification" },
+              ],
+              summary: "32 GB（16 GB ×2），DDR4-3600 CL16",
               specs: [
-                ["容量", "16 GB（8 GB × 2，双通道）"],
+                ["容量", "32 GB（16 GB × 2，双通道）"],
                 ["规格", "DDR4-3600，XMP 2.0"],
-                ["时序", "16-18-18-38"],
+                ["时序", "16-19-19-39"],
               ],
               more: [
-                ["电压", "1.35 V（XMP）"],
-                ["颜色", "白色，带散热片"],
+                ["电压", "1.35 V（XMP），BIOS 实测 1.360 V"],
+                ["插槽", "DIMMA2 和 DIMMB2"],
+                ["灯效", "RGB 灯条"],
+                ["保修", "有限终身保修"],
+                ["测试", "2026-12-09：y-cruncher 压力测试 15 分钟，0 错误"],
+                ["上一套", "Crucial Ballistix BL8G36C16U4W ×2，16 GB（8 GB × 2）"],
+                ["上一套规格", "DDR4-3600，16-18-18-38，1.35 V，白色带散热片"],
+                ["上一套去向", "2026-12-09 换下。和新条四条混插无法开机"],
               ],
+              buy: { date: "2026-12-06", channel: "Amazon", price: "€297.95" },
             },
             {
               icon: "cooler",
